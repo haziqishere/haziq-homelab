@@ -1,12 +1,6 @@
 # Hornbill Helm values. Chart source: github.com/awanlabs/hornbill deploy/helm/hornbill
 # Consumed by the "hornbill" ArgoCD Application (bootstrap/argocd-applications.yaml)
 # as a multi-source $values ref.
-#
-# Prerequisite (once, before first sync) - Postgres password Secret, NOT in git
-# (this repo is public):
-#   kubectl create namespace hornbill
-#   kubectl -n hornbill create secret generic hornbill-postgres \
-#     --from-literal=password="$(openssl rand -hex 24)"
 
 publicUrl: https://hornbill.haziqhakimi.online
 
@@ -51,7 +45,9 @@ library:
 
 postgres:
   auth:
-    existingSecret: hornbill-postgres
+    # Same approach as immich: plaintext in git, chart creates the Secret.
+    # Postgres is ClusterIP-only (not exposed outside the cluster).
+    password: hornbill
   storage:
     storageClass: local-path
   nodeSelector:

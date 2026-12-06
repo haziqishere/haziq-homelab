@@ -416,6 +416,7 @@ spec:
           - $values/workload/hornbill/values.yaml
     - repoURL: https://github.com/haziqishere/haziq-homelab.git
       targetRevision: main
+      path: workload/hornbill
       ref: values
   destination:
     server: https://kubernetes.default.svc
