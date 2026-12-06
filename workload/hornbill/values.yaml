@@ -7,9 +7,9 @@ publicUrl: https://hornbill.haziqhakimi.online
 # No release tag published yet: chart appVersion (0.1.0-alpha.1) has no image.
 # Pin to the same commit as the Application's targetRevision. Bump both together.
 image:
-  tag: sha-a96c7d3
+  tag: 0.1.0-alpha.1
 webImage:
-  tag: sha-a96c7d3
+  tag: 0.1.0-alpha.1
 
 # Images are amd64-only (raspberrypi is arm64) and library is local-path RWO,
 # so pin every component to haziq-homelab.
