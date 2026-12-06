@@ -6,9 +6,9 @@ publicUrl: https://hornbill.haziqhakimi.online
 
 # Match the release tag in application.yaml (targetRevision v<tag>). Bump both together.
 image:
-  tag: 0.1.0-alpha.2
+  tag: 0.1.0-alpha.3
 webImage:
-  tag: 0.1.0-alpha.2
+  tag: 0.1.0-alpha.3
 
 # Images are amd64-only (raspberrypi is arm64) and library is local-path RWO,
 # so pin every component to haziq-homelab.
@@ -32,6 +32,15 @@ media:
 web:
   nodeSelector:
     kubernetes.io/hostname: haziq-homelab
+
+# Server-side captions (Whisper) on the GTX 1060. Image defaults to
+# <appVersion>-cuda; GPU request + runtimeClass nvidia come from chart defaults.
+machineLearning:
+  enabled: true
+  nodeSelector:
+    kubernetes.io/hostname: haziq-homelab
+  cache:
+    storageClass: local-path
 
 ingress:
   enabled: true
