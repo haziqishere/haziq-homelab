@@ -1,0 +1,60 @@
+# Hornbill Helm values. Chart source: github.com/awanlabs/hornbill deploy/helm/hornbill
+# Consumed by the "hornbill" ArgoCD Application (bootstrap/argocd-applications.yaml)
+# as a multi-source $values ref.
+#
+# Prerequisite (once, before first sync) - Postgres password Secret, NOT in git
+# (this repo is public):
+#   kubectl create namespace hornbill
+#   kubectl -n hornbill create secret generic hornbill-postgres \
+#     --from-literal=password="$(openssl rand -hex 24)"
+
+publicUrl: https://hornbill.haziqhakimi.online
+
+# No release tag published yet: chart appVersion (0.1.0-alpha.1) has no image.
+# Pin to the same commit as the Application's targetRevision. Bump both together.
+image:
+  tag: sha-a96c7d3
+webImage:
+  tag: sha-a96c7d3
+
+# Images are amd64-only (raspberrypi is arm64) and library is local-path RWO,
+# so pin every component to haziq-homelab.
+server:
+  nodeSelector:
+    kubernetes.io/hostname: haziq-homelab
+
+media:
+  nodeSelector:
+    kubernetes.io/hostname: haziq-homelab
+  # Node has 4 cores and has hit CPU throttling; cap ffmpeg so it can't starve
+  # immich/jellyfin.
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+web:
+  nodeSelector:
+    kubernetes.io/hostname: haziq-homelab
+
+ingress:
+  enabled: true
+  className: traefik
+
+library:
+  storageClass: local-path
+  accessMode: ReadWriteOnce
+  size: 200Gi
+
+postgres:
+  auth:
+    existingSecret: hornbill-postgres
+  storage:
+    storageClass: local-path
+  nodeSelector:
+    kubernetes.io/hostname: haziq-homelab
+  backup:
+    storageClass: local-path
