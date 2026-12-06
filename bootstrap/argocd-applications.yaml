@@ -404,20 +404,10 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  sources:
-    # Chart lives in the hornbill repo (no chart registry). Pinned to a commit
-    # until a release tag exists; keep in step with image tags in values.yaml.
-    - repoURL: https://github.com/awanlabs/hornbill.git
-      targetRevision: a96c7d3f514caa357821c5458cc551ca688b350b
-      path: deploy/helm/hornbill
-      helm:
-        releaseName: hornbill
-        valueFiles:
-          - $values/workload/hornbill/values.yaml
-    - repoURL: https://github.com/haziqishere/haziq-homelab.git
-      targetRevision: main
-      path: workload/hornbill
-      ref: values
+  source:
+    repoURL: https://github.com/haziqishere/haziq-homelab.git
+    targetRevision: main
+    path: workload/hornbill
   destination:
     server: https://kubernetes.default.svc
     namespace: hornbill
@@ -427,4 +417,3 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      - PruneLast=true

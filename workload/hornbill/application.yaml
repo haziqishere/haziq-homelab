@@ -1,0 +1,31 @@
+# Child Application: the "hornbill" app (path workload/hornbill) syncs this,
+# and this deploys the upstream Helm chart with values.yaml from this folder.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hornbill-chart
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # Chart lives in the hornbill repo (no chart registry). Pinned to a commit
+    # until a release tag exists; keep in step with image tags in values.yaml.
+    - repoURL: https://github.com/awanlabs/hornbill.git
+      targetRevision: a96c7d3f514caa357821c5458cc551ca688b350b
+      path: deploy/helm/hornbill
+      helm:
+        releaseName: hornbill
+        valueFiles:
+          - $values/workload/hornbill/values.yaml
+    - repoURL: https://github.com/haziqishere/haziq-homelab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hornbill
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - PruneLast=true

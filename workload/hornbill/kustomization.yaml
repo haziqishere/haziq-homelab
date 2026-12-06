@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Helm release itself comes from the upstream chart (see bootstrap/argocd-applications.yaml,
-# Application "hornbill"); values.yaml here is its $values ref, not a kustomize resource.
+# values.yaml is the Helm values for application.yaml, not a kustomize resource.
 resources:
   - namespace.yaml
+  - application.yaml
