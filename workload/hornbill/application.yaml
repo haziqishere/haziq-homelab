@@ -8,10 +8,10 @@ metadata:
 spec:
   project: default
   sources:
-    # Chart lives in the hornbill repo (no chart registry). Pinned to a commit
-    # until a release tag exists; keep in step with image tags in values.yaml.
+    # Chart lives in the hornbill repo (no chart registry). Pin to a release
+    # tag; keep in step with image tags in values.yaml.
     - repoURL: https://github.com/awanlabs/hornbill.git
-      targetRevision: a96c7d3f514caa357821c5458cc551ca688b350b
+      targetRevision: v0.1.0-alpha.1
       path: deploy/helm/hornbill
       helm:
         releaseName: hornbill

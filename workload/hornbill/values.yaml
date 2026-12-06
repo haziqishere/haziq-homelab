@@ -4,8 +4,7 @@
 
 publicUrl: https://hornbill.haziqhakimi.online
 
-# No release tag published yet: chart appVersion (0.1.0-alpha.1) has no image.
-# Pin to the same commit as the Application's targetRevision. Bump both together.
+# Match the release tag in application.yaml (targetRevision v<tag>). Bump both together.
 image:
   tag: 0.1.0-alpha.1
 webImage:
