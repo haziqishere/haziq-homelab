@@ -11,7 +11,7 @@ spec:
     # Chart lives in the hornbill repo (no chart registry). Pin to a release
     # tag; keep in step with image tags in values.yaml.
     - repoURL: https://github.com/awanlabs/hornbill.git
-      targetRevision: v0.1.0-alpha.1
+      targetRevision: v0.1.0-alpha.2
       path: deploy/helm/hornbill
       helm:
         releaseName: hornbill

@@ -6,9 +6,9 @@ publicUrl: https://hornbill.haziqhakimi.online
 
 # Match the release tag in application.yaml (targetRevision v<tag>). Bump both together.
 image:
-  tag: 0.1.0-alpha.1
+  tag: 0.1.0-alpha.2
 webImage:
-  tag: 0.1.0-alpha.1
+  tag: 0.1.0-alpha.2
 
 # Images are amd64-only (raspberrypi is arm64) and library is local-path RWO,
 # so pin every component to haziq-homelab.
