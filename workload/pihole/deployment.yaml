@@ -5,6 +5,13 @@ metadata:
   namespace: pihole
 spec:
   replicas: 2
+  # only 2 eligible nodes + hard anti-affinity: a surge pod could never
+  # schedule, so replace one pod at a time instead
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: pihole
@@ -13,17 +20,31 @@ spec:
       labels:
         app: pihole
     spec:
-      # spread replicas across nodes, best-effort (not hard requirement, so
-      # a single-node resource crunch doesn't leave a pod stuck Pending)
+      # one replica on each node the router hands out as DNS:
+      #   primary   192.168.100.231 = haziq-homelab
+      #   secondary 192.168.100.234 = optiplex
+      # pihole-dns uses externalTrafficPolicy: Local, so each node must run
+      # its own replica or its DNS IP answers nothing.
       affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - haziq-homelab
+                      - optiplex
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchLabels:
-                    app: pihole
-                topologyKey: kubernetes.io/hostname
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: pihole
+              topologyKey: kubernetes.io/hostname
+      # optiplex is the master, tainted CriticalAddonsOnly - LAN DNS counts
+      tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
       initContainers:
         # each replica is stateless (emptyDir) - seed adlists.list from the
         # configmap so gravity has a source list to build from on first boot

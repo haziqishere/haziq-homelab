@@ -5,6 +5,11 @@ metadata:
   namespace: pihole
 spec:
   type: LoadBalancer
+  # answer on the node the query arrived at, never hop to a replica on
+  # another node: a broken cross-node path (e.g. a node's LAN IP changed
+  # under flannel) then can't time out LAN DNS. Also keeps real client IPs
+  # in pihole's query log instead of the svclb SNAT address.
+  externalTrafficPolicy: Local
   selector:
     app: pihole
   ports:
